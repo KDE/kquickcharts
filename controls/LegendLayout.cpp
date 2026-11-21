@@ -162,7 +162,11 @@ void LegendLayout::updatePolish()
         auto y = (itemHeight + m_verticalSpacing) * row;
 
         item->setPosition(QPointF{x, y});
-        item->setWidth(std::clamp(itemWidth, attached->minimumWidth(), attached->maximumWidth()));
+        auto width = itemWidth;
+        if (attached->isMaximumWidthValid()) {
+            width = std::min(width, attached->maximumWidth());
+        }
+        item->setWidth(std::max(width, attached->minimumWidth()));
 
         // If we are in single column mode, we are most likely width constrained.
         // In that case, we should make sure items do not exceed our own width,
